@@ -12,6 +12,18 @@ To run it on your own computer instead:
 
 Run that in this folder and open http://localhost:8000.
 
-No scan is loaded at the start. Use **Open…** or drag and drop: a J. Morita `.vol`, uncompressed
-DICOM (separate slices or multi-frame), or a zip of either. Files are read inside the browser and
-are not uploaded or copied anywhere.
+## Files it can open
+
+Use **Open…** or drag and drop. Files are read inside the browser and are not uploaded anywhere.
+
+| File | Details |
+|---|---|
+| J. Morita `.vol` | The `CT_0.vol` file in a scan exported with the OneVolumeViewer |
+| DICOM | One file per slice (select them all, or drop the folder), or a single multi-frame file |
+| `.zip` | Containing either of the above. There is no need to unzip it first |
+
+DICOM has to be uncompressed, greyscale and evenly spaced. If a scan does not open, ask for an
+"uncompressed DICOM" export.
+
+It cannot open compressed DICOM, `.vol` files from other makers, password-protected zips, zips over
+4 GB, 3D models such as STL, or ordinary images such as JPEG.
