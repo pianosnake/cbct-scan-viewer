@@ -34,6 +34,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1
 #status, #drop { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: #0f1116e6; text-align: center; padding: 24px; }
 #status p, #drop p { margin: 0; max-width: 46ch; font-size: 15px; } progress { width: 220px; accent-color: var(--active); }
 #status { background: var(--bg); }
+#preview { margin: 8px 0 0; color: var(--muted); } #preview img { display: block; width: auto; height: auto; max-width: min(100%, 760px); max-height: 56dvh; margin: 0 auto 8px; border: 1px solid var(--line); border-radius: 8px; opacity: .8; }
 #drop { border: 2px dashed var(--active); pointer-events: none; }
 aside { overflow-y: auto; padding: 12px; background: var(--panel); border-left: 1px solid var(--line); }
 details { margin: 0 0 10px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }

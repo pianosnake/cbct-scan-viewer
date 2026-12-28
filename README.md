@@ -4,6 +4,8 @@ A web viewer for dental CBCT scans. Static files only: no build step and nothing
 
 **Open it: https://pianosnake.github.io/cbct-scan-viewer/**
 
+![An open scan: three slices through a molar and a 3D view of the jaw](images/preview.jpg)
+
 To run it on your own computer instead:
 
     python3 -m http.server --bind 127.0.0.1

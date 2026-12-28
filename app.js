@@ -459,6 +459,7 @@ function status(message, value) {
   $('status').hidden = message == null;
   if (message != null) $('status-text').textContent = message;
   $('bar').hidden = value === undefined;
+  $('preview').hidden = true;
   if (value == null) $('bar').removeAttribute('value'); else $('bar').value = value;
 }
 function load(key) {
@@ -546,5 +547,6 @@ function start() {
   }).observe($('views'));
   sync();
   status('Choose Open, or drop a scan here: a .vol file, a DICOM folder, or a zip of either.');
+  $('preview').hidden = false; // only on the start screen
 }
 start();
