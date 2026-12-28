@@ -1,6 +1,6 @@
 # CBCT viewer
 
-A web viewer for dental CBCT scans. Static files only: no build step and nothing to install.
+A web viewer for dental CBCT scans.
 
 **Open it: https://pianosnake.github.io/cbct-scan-viewer/**
 
