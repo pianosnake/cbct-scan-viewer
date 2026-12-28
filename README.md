@@ -1,6 +1,6 @@
 # CBCT viewer
 
-A web viewer for dental CBCT scans.
+A web viewer for dental cone beam computed tomography (CBCT) scans.
 
 **Open it: https://pianosnake.github.io/cbct-scan-viewer/**
 
