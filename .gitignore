@@ -1,0 +1,6 @@
+# Patient scans never go into git
+data/
+*.vol
+*.dcm
+*.zip
+.DS_Store
