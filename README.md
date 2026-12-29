@@ -4,7 +4,7 @@ A web viewer for dental cone beam computed tomography (CBCT) scans.
 
 **Open it: https://pianosnake.github.io/cbct-scan-viewer/**
 
-![An open scan: three slices through a molar and a 3D view of the jaw](images/preview.jpg)
+![An open scan: axial, coronal and sagittal slices with a measurement, and a 3D view of the skull](images/readme.jpg)
 
 To run it on your own computer instead:
 
