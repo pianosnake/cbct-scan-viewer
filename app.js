@@ -233,6 +233,10 @@ for (const pane of Object.values(panes)) {
         const o = toScreen(pane, view.point);
         action = 'rotate';
         pane.grab = { angle: Math.atan2(at[1] - o[1], at[0] - o[0]), turn: view.turn };
+      } else if (e.pointerType === 'touch') {
+        // A finger hides what is under it: dragging moves the crosshair along from where it is, a tap centers it
+        action = 'nudge';
+        pane.tap = at;
       } else { action = 'move'; setPoint(toPatient(pane, ...at)); draw(view.cut !== 'none'); }
     } else if (tool === 'measure') {
       // First click places the start, the line then follows the mouse, second click ends it
@@ -262,9 +266,20 @@ for (const pane of Object.values(panes)) {
       pinch = d;
       return;
     }
+    if (action === 'nudge' && pane.tap) {
+      if (Math.hypot(at[0] - pane.tap[0], at[1] - pane.tap[1]) < 8) return; // still a tap
+      pane.tap = null;
+      last = at;
+    }
     const dx = at[0] - last[0], dy = at[1] - last[1];
     last = at;
     if (action === 'move') { setPoint(toPatient(pane, ...at)); draw(view.cut !== 'none'); }
+    else if (action === 'nudge') {
+      const { u, v } = basis(pane);
+      setPoint(add(add(view.point, u, dx * pane.mmPerPx), v, dy * pane.mmPerPx));
+      pane.cursor = toScreen(pane, view.point); // show the density at the crosshair, not under the finger
+      draw(view.cut !== 'none');
+    }
     else if (action === 'rotate') {
       const o = toScreen(pane, view.point), a = Math.atan2(at[1] - o[1], at[0] - o[0]);
       setTurn(turnInView(pane.grab.turn, pane.plane, (a - pane.grab.angle) / RAD));
@@ -295,6 +310,7 @@ for (const pane of Object.values(panes)) {
       } else draft.placed = true;
       draw(false);
     }
+    if (action === 'nudge' && pane.tap && e.type === 'pointerup') { setPoint(toPatient(pane, ...pane.tap)); draw(view.cut !== 'none'); }
     if (!pane.pointers.size) action = null;
   };
   c.addEventListener('pointerup', end);
