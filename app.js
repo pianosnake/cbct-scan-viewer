@@ -149,9 +149,28 @@ function overlay(pane, dpr) {
 
   const turned = pane.plane === 'axial' ? 0 : Math.round(view.turn.rotation);
   const tilted = Math.round(Math.abs(pane.plane === 'axial' ? Math.acos(Math.min(1, b.n[2])) : Math.asin(clamp(b.n[2], -1, 1))) / RAD);
-  pane.title.textContent = NAMES[pane.name] + (turned ? `, turned ${turned}°` : '') + (tilted ? `, tilted ${tilted}°` : '');
+  showTitle(pane, turned, tilted);
   const hu = pane.cursor && sampleRaw(vol, toPatient(pane, ...pane.cursor));
   pane.readout.textContent = `${at > -0.05 ? '+' : '−'}${Math.abs(at).toFixed(1)} mm${hu != null ? `   ${Math.round(toHU(vol, hu))} HU` : ''}`;
+}
+
+// The angles in a slice's title: an icon to look at, the word for the tooltip and for screen readers
+const ANGLE_ICONS = {
+  turned: '<path d="M19.5 14.5a8 8 0 1 1-1.6-8M18.5 2.5v4.5H14"/>',
+  tilted: '<path d="M3 19h18M3 19 18 5M13 19a10 10 0 0 0-2.7-6.8"/>',
+};
+function showTitle(pane, turned, tilted) {
+  const key = `${turned} ${tilted}`;
+  if (pane.titleKey === key) return;
+  pane.titleKey = key;
+  const parts = Object.entries({ turned, tilted }).filter(([, angle]) => angle).map(([word, angle]) => {
+    const el = document.createElement('span');
+    el.className = 'angle';
+    el.title = `${word[0].toUpperCase()}${word.slice(1)} ${angle}°`;
+    el.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">${ANGLE_ICONS[word]}</svg><span class="unseen">, ${word} </span>${angle}°`;
+    return el;
+  });
+  pane.title.replaceChildren(NAMES[pane.name], ...parts);
 }
 
 function overlay3d(pane, dpr) {
