@@ -159,6 +159,7 @@ const ANGLE_ICONS = {
   turned: '<path d="M19.5 14.5a8 8 0 1 1-1.6-8M18.5 2.5v4.5H14"/>',
   tilted: '<path d="M3 19h18M3 19 18 5M13 19a10 10 0 0 0-2.7-6.8"/>',
 };
+const HINTS = { axial: 'from below', coronal: 'front', sagittal: 'side' };
 function showTitle(pane, turned, tilted) {
   const key = `${turned} ${tilted}`;
   if (pane.titleKey === key) return;
@@ -170,7 +171,10 @@ function showTitle(pane, turned, tilted) {
     el.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">${ANGLE_ICONS[word]}</svg><span class="unseen">, ${word} </span>${angle}°`;
     return el;
   });
-  pane.title.replaceChildren(NAMES[pane.name], ...parts);
+  const hint = document.createElement('span');
+  hint.className = 'plain';
+  hint.textContent = ` (${HINTS[pane.name]})`;
+  pane.title.replaceChildren(NAMES[pane.name], hint, ...parts);
 }
 
 function overlay3d(pane, dpr) {
