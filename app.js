@@ -438,7 +438,7 @@ function resetViews() {
   draft = null;
   Object.assign(view, { point: vol.jawRotation == null ? [0, 0, 0] : startPoint(vol.jawRotation), turn: tidyTurn({ ...LEVEL, rotation: vol.jawRotation ?? 0 }), center: vol.window.center, width: vol.window.width, slab: 0, cut: 'none' });
   // Start 3D from the cheek side when the jaw direction is known, else from the front
-  Object.assign(view.camera, { yaw: vol.jawRotation == null ? 25 : 90 - vol.jawRotation, pitch: 12, shift: [0, 0] });
+  Object.assign(view.camera, { yaw: vol.jawRotation == null ? 25 : (vol.jawRotation < 0 ? -90 : 90) - vol.jawRotation, pitch: 12, shift: [0, 0] });
   for (const p of Object.values(panes)) { p.pan = [0, 0]; fit(p); }
   sync(); draw();
 }
